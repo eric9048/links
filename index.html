@@ -308,7 +308,12 @@
   fetch('links.json', { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (data) {
-      items = (data.items || []).slice().sort(function (a, b) { return b.no - a.no; });
+      items = (data.items || []).map(function (it) {
+        // 자동 등록 스크립트가 platform 없이 source만 넣어도 동작하도록 보정
+        if (!it.platform) it.platform = /쿠팡/.test(it.source || '') ? '쿠팡' : '네이버';
+        if (!it.emoji) it.emoji = '🛒';
+        return it;
+      }).sort(function (a, b) { return b.no - a.no; });
       render();
     })
     .catch(function () {
