@@ -314,6 +314,13 @@
         if (!it.emoji) it.emoji = '🛒';
         return it;
       }).sort(function (a, b) { return b.no - a.no; });
+
+      // 영상·댓글에서 바로 걸 수 있는 딥링크: links/?no=13
+      var m = location.search.match(/[?&]no=(\d+)/);
+      if (m) {
+        qEl.value = m[1];
+        clearBtn.classList.add('on');
+      }
       render();
     })
     .catch(function () {
